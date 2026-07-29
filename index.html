@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry for Safer Streets — NYC Daylighting Virtual Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-title">Chemistry for Safer Streets</span>
+      <span class="brand-sub">NYC Daylighting: Color, Light Absorption &amp; Street-Surface Temperature — Virtual Lab</span>
+    </div>
+    <nav class="jumpnav" aria-label="Lab sections">
+      <select id="jumpSelect" aria-label="Jump to section">
+        <option value="intro">Overview &amp; Safety</option>
+        <option value="prelab">Part 1 · Pre-Lab</option>
+        <option value="design">Part 2 · Experimental Design</option>
+        <option value="sim">Part 3 · Procedure &amp; Simulation</option>
+        <option value="data">Part 4 · Data &amp; Calculations</option>
+        <option value="graph">Part 5 · Graph</option>
+        <option value="analyze">Part 6 · Analyze Evidence</option>
+        <option value="validity">Part 7 · Validity &amp; Tradeoffs</option>
+        <option value="cer">Part 8 · CER Recommendation</option>
+        <option value="regents">Part 9 · Regents Practice</option>
+        <option value="exit">Exit Ticket</option>
+      </select>
+    </nav>
+    <div class="topbar-actions">
+      <span id="saveStatus" class="save-status">Saved</span>
+      <button id="printBtn" class="btn btn-ghost" type="button">Print / Save PDF</button>
+      <button id="downloadBtn" class="btn btn-ghost" type="button">Download Answers</button>
+      <button id="resetBtn" class="btn btn-danger" type="button">Reset Lab</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="intro" class="card">
+  <div class="banner no-print">
+    <strong>Virtual lab for students completing this assignment outside of class.</strong>
+    You will run a simulated version of the classroom investigation — set up the lamp, take
+    temperature readings, and score visibility — then complete the same written analysis
+    your classmates are doing. Your work is saved automatically in this browser. When you are
+    finished, use <em>Print / Save PDF</em> or <em>Download Answers</em> to submit your report.
+  </div>
+
+  <h1>NYC Daylighting Design Challenge</h1>
+  <p><strong>Phenomenon:</strong> NYC daylighting removes parking and other visual obstructions
+  near crosswalks so drivers, cyclists, and pedestrians can see one another more clearly. Colored
+  pavement or barriers may increase contrast, but different surfaces absorb and reflect different
+  amounts of electromagnetic radiation and may reach different temperatures.</p>
+  <p><strong>Essential Question:</strong> How does the color of a daylighting treatment affect its
+  visibility and surface temperature?</p>
+
+  <div class="grid-2">
+    <div>
+      <h3>Learning Target</h3>
+      <p><strong>Today I will:</strong> investigate how surface color affects the absorption of
+      light energy and the temperature of a material.</p>
+      <p><strong>So I can:</strong> use chemistry evidence to recommend a color for an NYC
+      daylighting treatment.</p>
+      <p><strong>I am successful when I can:</strong></p>
+      <ul class="checklist" id="learningTargets">
+        <li><label><input type="checkbox" data-save="lt1"> Measure and record surface temperature accurately.</label></li>
+        <li><label><input type="checkbox" data-save="lt2"> Construct and interpret a temperature-versus-time graph.</label></li>
+        <li><label><input type="checkbox" data-save="lt3"> Compare the visibility and temperature of different colors.</label></li>
+        <li><label><input type="checkbox" data-save="lt4"> Explain results using absorption, reflection, and energy transfer.</label></li>
+        <li><label><input type="checkbox" data-save="lt5"> Make an engineering recommendation supported by evidence.</label></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Safety Review <span class="tag">Read before starting</span></h3>
+      <ul class="checklist" id="safetyReview">
+        <li><label><input type="checkbox" data-save="s1"> Wear safety goggles throughout the investigation (real lab).</label></li>
+        <li><label><input type="checkbox" data-save="s2"> Never touch a lamp bulb or housing — both may become hot.</label></li>
+        <li><label><input type="checkbox" data-save="s3"> Keep paper, clothing, hair, and cords away from a hot lamp.</label></li>
+        <li><label><input type="checkbox" data-save="s4"> Keep samples on a heat-resistant mat; cool before handling.</label></li>
+        <li><label><input type="checkbox" data-save="s5"> Turn off and unplug the lamp before it is moved.</label></li>
+      </ul>
+      <div class="field-row">
+        <label>Name<input type="text" data-save="studentName"></label>
+        <label>Class / Period<input type="text" data-save="studentClass"></label>
+      </div>
+      <div class="field-row">
+        <label>Date<input type="date" data-save="studentDate"></label>
+        <label>Partner(s) / Notes<input type="text" data-save="studentPartner" placeholder="Working independently (absent make-up)"></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prelab" class="card">
+  <h2>Part 1 — Pre-Lab Thinking</h2>
+
+  <ol class="qlist">
+    <li>
+      <p>What happens to the particles in a material when its temperature increases?</p>
+      <textarea data-save="q1_1" rows="2"></textarea>
+    </li>
+    <li>
+      <p>Why does a black surface appear black to an observer?</p>
+      <textarea data-save="q1_2" rows="2"></textarea>
+    </li>
+    <li>
+      <p>Predict which surface will have the greatest temperature increase: black, white, yellow,
+      green, red, or unpainted. Explain your reasoning.</p>
+      <textarea data-save="q1_3" rows="3"></textarea>
+    </li>
+    <li>
+      <p>Which color do you predict will have the greatest visibility against a dark gray roadway? Explain.</p>
+      <textarea data-save="q1_4" rows="2"></textarea>
+    </li>
+    <li>
+      <p>Why must all six samples be made from the same material and placed the same distance from the lamp?</p>
+      <textarea data-save="q1_5" rows="2"></textarea>
+    </li>
+  </ol>
+
+  <h3>Key Chemistry Ideas</h3>
+  <p>Visible light is part of the electromagnetic spectrum. When light reaches a material, it may
+  be <strong>reflected</strong>, <strong>absorbed</strong>, or <strong>transmitted</strong>. An
+  opaque surface transmits very little visible light.</p>
+  <p>The color we observe is primarily produced by wavelengths reflected toward our eyes. Absorbed
+  electromagnetic radiation can be converted into thermal energy, increasing particle motion and
+  raising the material's temperature. Color is important, but temperature can also be affected by
+  pigment composition, glossiness, texture, thickness, thermal conductivity, heat capacity, and
+  emissivity.</p>
+
+  <div class="table-wrap">
+    <table class="ref-table">
+      <thead><tr><th>Term</th><th>Student-Friendly Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Absorption</td><td>Energy from electromagnetic radiation is taken in by matter.</td></tr>
+        <tr><td>Reflection</td><td>Electromagnetic radiation bounces away from a surface.</td></tr>
+        <tr><td>Pigment</td><td>A substance that selectively absorbs and reflects wavelengths, producing color.</td></tr>
+        <tr><td>Thermal energy</td><td>Energy associated with the motion and arrangement of particles.</td></tr>
+        <tr><td>Temperature</td><td>A measure related to the average kinetic energy of particles.</td></tr>
+        <tr><td>Contrast</td><td>The visible difference between an object and its background.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="design" class="card">
+  <h2>Part 2 — Experimental Design</h2>
+  <p><strong>Testable Question:</strong> How does surface color affect temperature change and
+  visibility under equal illumination?</p>
+
+  <div class="table-wrap">
+    <table class="fill-table">
+      <thead><tr><th>Type of Variable</th><th>Variable in This Investigation</th></tr></thead>
+      <tbody>
+        <tr><td>Independent variable</td><td><input type="text" data-save="d_iv"></td></tr>
+        <tr><td>Dependent variable(s)</td><td><input type="text" data-save="d_dv"></td></tr>
+        <tr><td>Controlled variable 1</td><td><input type="text" data-save="d_cv1"></td></tr>
+        <tr><td>Controlled variable 2</td><td><input type="text" data-save="d_cv2"></td></tr>
+        <tr><td>Controlled variable 3</td><td><input type="text" data-save="d_cv3"></td></tr>
+        <tr><td>Control sample</td><td><input type="text" data-save="d_control"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Hypothesis</h3>
+  <p>Write an evidence-informed prediction. Your hypothesis does not need to match the final result.</p>
+  <div class="hypothesis-row">
+    If the surface color changes from
+    <input type="text" class="inline-input" data-save="hyp_from" placeholder="e.g., white">
+    to
+    <input type="text" class="inline-input" data-save="hyp_to" placeholder="e.g., black">
+    , then the temperature will
+    <input type="text" class="inline-input" data-save="hyp_effect" placeholder="e.g., increase more">
+    because
+  </div>
+  <textarea data-save="hyp_because" rows="2" placeholder="…because darker surfaces absorb more visible radiation than lighter surfaces."></textarea>
+
+  <h3>Materials</h3>
+  <div class="table-wrap">
+    <table class="ref-table">
+      <thead><tr><th>Materials (Simulated)</th><th>Measurement / Setup Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Six identical virtual samples: black, white, yellow, green, red, unpainted</td><td>Same base material, dimensions, and thickness</td></tr>
+        <tr><td>Virtual lamp</td><td>Same lamp, angle, and intensity applied to all six samples at once</td></tr>
+        <tr><td>Virtual temperature probes</td><td>Same measurement method for all samples</td></tr>
+        <tr><td>Virtual roadway background</td><td>Same viewing distance and lighting for visibility scoring</td></tr>
+        <tr><td>Timer</td><td>Readings every 2 minutes for 12 minutes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="sim" class="card">
+  <h2>Part 3 — Procedure &amp; Virtual Simulation</h2>
+  <ol>
+    <li>Confirm the safety review above.</li>
+    <li>Set the lamp-to-sample distance and lamp intensity below. <strong>These apply equally to
+    all six samples</strong> — this is what keeps the test fair.</li>
+    <li>Click <strong>Confirm Setup</strong> to "place" the samples and lock in your fair-test conditions.</li>
+    <li>Click <strong>Turn On Lamp &amp; Start Timer</strong>. The 0-minute reading is recorded immediately.</li>
+    <li>Click <strong>Record Reading (+2 min)</strong> six times to complete the 12-minute run, or use
+    <strong>Fast-Forward</strong> to record all remaining readings at once.</li>
+    <li>Score each sample's visibility against the roadway background using the rubric.</li>
+    <li>Click <strong>Turn Off Lamp</strong> to end the trial. Start a <strong>New Trial</strong> any time to
+    repeat the investigation with different settings.</li>
+  </ol>
+
+  <div class="sim-panel">
+    <div class="sim-controls">
+      <h3>Setup</h3>
+      <label class="slider-label">
+        Lamp-to-sample distance: <output id="distanceOut">20</output> cm
+        <input type="range" id="distanceSlider" min="10" max="40" step="1" value="20">
+      </label>
+      <label class="slider-label">
+        Lamp intensity: <output id="powerOut">100</output> %
+        <input type="range" id="powerSlider" min="60" max="140" step="5" value="100">
+      </label>
+      <label class="slider-label">
+        Starting (room) temperature: <output id="ambientOut">22</output> °C
+        <input type="range" id="ambientSlider" min="18" max="26" step="1" value="22">
+      </label>
+
+      <div class="sim-buttons">
+        <button id="confirmSetupBtn" class="btn btn-primary" type="button">Confirm Setup</button>
+        <button id="lampOnBtn" class="btn btn-primary" type="button" disabled>Turn On Lamp &amp; Start Timer</button>
+        <button id="recordBtn" class="btn btn-primary" type="button" disabled>Record Reading (+2 min)</button>
+        <button id="fastForwardBtn" class="btn btn-ghost" type="button" disabled>Fast-Forward Remaining Readings</button>
+        <button id="lampOffBtn" class="btn btn-ghost" type="button" disabled>Turn Off Lamp</button>
+        <button id="newTrialBtn" class="btn btn-danger" type="button">New Trial</button>
+      </div>
+
+      <p id="simStatus" class="sim-status">Status: adjust setup, then confirm.</p>
+
+      <div class="fair-test">
+        <strong>Fair-Test Check</strong>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-save="ft1"> All samples begin at approximately the same temperature.</label></li>
+          <li><label><input type="checkbox" data-save="ft2"> All samples are the same distance and angle from the lamp.</label></li>
+          <li><label><input type="checkbox" data-save="ft3"> The same timing and measurement method are used for every sample.</label></li>
+          <li><label><input type="checkbox" data-save="ft4"> The lamp and samples are not moved during heating.</label></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sim-stage">
+      <h3>Virtual Bench</h3>
+      <div id="sampleGrid" class="sample-grid" aria-live="polite"></div>
+      <p class="muted">Elapsed time: <span id="elapsedTime">0</span> / 12 min</p>
+    </div>
+  </div>
+
+  <h3>Visibility Scoring</h3>
+  <p>Compare each sample to the dark gray roadway background below. Use the rubric to assign a
+  visibility score of 1–5 to each sample.</p>
+  <div class="table-wrap">
+    <table class="ref-table">
+      <thead><tr><th>Score</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Very difficult to distinguish from the roadway background</td></tr>
+        <tr><td>2</td><td>Difficult to see</td></tr>
+        <tr><td>3</td><td>Moderately visible</td></tr>
+        <tr><td>4</td><td>Easy to see</td></tr>
+        <tr><td>5</td><td>Very easy to see; strong contrast with the background</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="visibilityGrid" class="visibility-grid"></div>
+</section>
+
+<section id="data" class="card">
+  <h2>Part 4 — Data Collection</h2>
+  <p>Temperatures below are recorded automatically from your virtual thermometer readings in Part 3
+  (°C). Never invent or alter a measurement.</p>
+
+  <div class="table-wrap">
+    <table class="data-table" id="dataTable">
+      <thead>
+        <tr><th>Time (min)</th><th>Black</th><th>White</th><th>Yellow</th><th>Green</th><th>Red</th><th>Unpainted</th></tr>
+      </thead>
+      <tbody id="dataTableBody"></tbody>
+    </table>
+  </div>
+
+  <h3>Summary Calculations and Visibility</h3>
+  <p>Temperature change equation: <strong>ΔT = T<sub>final</sub> − T<sub>initial</sub></strong>.
+  Fill in ΔT and Rank yourself, then use <em>Check My ΔT Values</em> to verify your math.</p>
+  <div class="table-wrap">
+    <table class="fill-table" id="summaryTable">
+      <thead>
+        <tr><th>Surface</th><th>Initial T (°C)</th><th>Final T (°C)</th><th>ΔT (°C)</th><th>Visibility (1–5)</th><th>Rank: Best Balance (1–6)</th></tr>
+      </thead>
+      <tbody id="summaryTableBody"></tbody>
+    </table>
+  </div>
+  <button id="checkDeltaBtn" class="btn btn-ghost" type="button">Check My ΔT Values</button>
+
+  <h3>Show Two Sample Calculations</h3>
+  <p>Choose two different surfaces from your data and show your subtraction.</p>
+  <div id="sampleCalcs" class="sample-calcs"></div>
+</section>
+
+<section id="graph" class="card">
+  <h2>Part 5 — Temperature-Versus-Time Graph</h2>
+  <p>The graph below plots automatically from your recorded data as you take readings. Give it a
+  title and describe its key, the same way you would on paper.</p>
+
+  <div class="field-row">
+    <label>Graph title<input type="text" id="graphTitleInput" data-save="graphTitle" placeholder="Temperature vs. Time for Colored Surfaces"></label>
+  </div>
+
+  <div class="chart-wrap">
+    <canvas id="tempChart" height="380"></canvas>
+  </div>
+  <div id="chartLegend" class="chart-legend"></div>
+
+  <label>Describe your graph's key/legend in words<textarea data-save="graphKey" rows="2" placeholder="e.g., Each line represents one surface color; markers show the 2-minute readings."></textarea></label>
+</section>
+
+<section id="analyze" class="card">
+  <h2>Part 6 — Analyze the Evidence</h2>
+  <ol class="qlist">
+    <li><p>Which surface experienced the greatest temperature change? State the color and ΔT.</p>
+      <textarea data-save="q6_1" rows="2"></textarea></li>
+    <li><p>Which surface experienced the smallest temperature change? State the color and ΔT.</p>
+      <textarea data-save="q6_2" rows="2"></textarea></li>
+    <li><p>Describe the overall relationship between surface color and temperature change shown by your data.</p>
+      <textarea data-save="q6_3" rows="3"></textarea></li>
+    <li><p>Which surface received the highest visibility score? Was it also the coolest? Support your answer with two measurements.</p>
+      <textarea data-save="q6_4" rows="3"></textarea></li>
+    <li><p>Explain why a darker surface may reach a higher temperature than a lighter surface under equal illumination. Use the terms <em>absorption, reflection, electromagnetic radiation,</em> and <em>thermal energy</em>.</p>
+      <textarea data-save="q6_5" rows="3"></textarea></li>
+    <li><p>Why might two different colors produce similar temperatures?</p>
+      <textarea data-save="q6_6" rows="3"></textarea></li>
+  </ol>
+</section>
+
+<section id="validity" class="card">
+  <h2>Part 7 — Validity, Limitations, and Engineering Tradeoffs</h2>
+  <ol class="qlist" start="7">
+    <li><p>Identify one controlled variable and explain how controlling it increased the validity of the investigation.</p>
+      <textarea data-save="q7_7" rows="2"></textarea></li>
+    <li><p>Identify one source of measurement uncertainty or experimental error. Describe how it may have affected the results.</p>
+      <textarea data-save="q7_8" rows="2"></textarea></li>
+    <li><p>Describe one improvement that would make the results more reliable.</p>
+      <textarea data-save="q7_9" rows="2"></textarea></li>
+    <li><p>Why might results under a classroom lamp differ from results under sunlight at an NYC intersection?</p>
+      <textarea data-save="q7_10" rows="2"></textarea></li>
+    <li><p>Explain why the color with the lowest temperature increase may not automatically be the best daylighting color.</p>
+      <textarea data-save="q7_11" rows="2"></textarea></li>
+    <li><p>Temperature could affect the durability of paint or the survival of plants in a daylighting planter. Explain one possible consequence of repeated high surface temperatures.</p>
+      <textarea data-save="q7_12" rows="2"></textarea></li>
+  </ol>
+
+  <h3>Engineering Decision Matrix</h3>
+  <p>Rate your two strongest color choices from 1 (weak) to 5 (strong).</p>
+  <div class="table-wrap">
+    <table class="fill-table">
+      <thead>
+        <tr><th>Color Choice</th><th>Visibility 40%</th><th>Low ΔT 30%</th><th>Expected Durability 20%</th><th>Street Compatibility 10%</th><th>Overall Decision</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><input type="text" data-save="matrix1_color"></td>
+          <td><input type="number" min="1" max="5" data-save="matrix1_vis"></td>
+          <td><input type="number" min="1" max="5" data-save="matrix1_dt"></td>
+          <td><input type="number" min="1" max="5" data-save="matrix1_dur"></td>
+          <td><input type="number" min="1" max="5" data-save="matrix1_compat"></td>
+          <td><input type="text" data-save="matrix1_decision"></td>
+        </tr>
+        <tr>
+          <td><input type="text" data-save="matrix2_color"></td>
+          <td><input type="number" min="1" max="5" data-save="matrix2_vis"></td>
+          <td><input type="number" min="1" max="5" data-save="matrix2_dt"></td>
+          <td><input type="number" min="1" max="5" data-save="matrix2_dur"></td>
+          <td><input type="number" min="1" max="5" data-save="matrix2_compat"></td>
+          <td><input type="text" data-save="matrix2_decision"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="cer" class="card">
+  <h2>Part 8 — Claim-Evidence-Reasoning Recommendation</h2>
+  <p><strong>Prompt:</strong> Which color should NYC use for a daylighting treatment near a school?
+  Your response must include a recommendation, at least two numerical measurements, chemistry
+  reasoning, and one engineering tradeoff.</p>
+
+  <h3>Claim</h3>
+  <p>Identify the color NYC should use.</p>
+  <textarea data-save="cer_claim" rows="2"></textarea>
+
+  <h3>Evidence</h3>
+  <p>Use your temperature change and visibility data. Include values and units.</p>
+  <textarea data-save="cer_evidence" rows="3"></textarea>
+
+  <h3>Reasoning</h3>
+  <p>Explain how absorption, reflection, and energy transfer connect your evidence to your claim.
+  Address at least one tradeoff or limitation.</p>
+  <textarea data-save="cer_reasoning" rows="4"></textarea>
+
+  <details class="hint">
+    <summary>Scoring guide (10 points) — what a strong answer includes</summary>
+    <ul>
+      <li><strong>Claim (2 pts):</strong> a clear color recommendation that answers the prompt.</li>
+      <li><strong>Evidence (3 pts):</strong> at least two accurate numerical results, with units, including visibility.</li>
+      <li><strong>Chemistry reasoning (3 pts):</strong> correctly connects absorption/reflection to energy transfer and ΔT.</li>
+      <li><strong>Tradeoff/limitation (2 pts):</strong> evaluates at least one competing criterion or study limitation.</li>
+    </ul>
+  </details>
+</section>
+
+<section id="regents" class="card">
+  <h2>Part 9 — Regents-Style Practice</h2>
+  <p>Base your answers to questions 1–4 on the information below and on your knowledge of chemistry
+  (this scenario uses fixed numbers, independent of your simulation data above).</p>
+  <blockquote>A student exposes identical yellow and black metal samples to equal light intensity
+  for 10 minutes. The black sample increases from 22°C to 41°C. The yellow sample increases from
+  22°C to 32°C.</blockquote>
+
+  <ol class="qlist">
+    <li>
+      <p>Calculate the temperature change of the black sample. Show your setup and include a unit.</p>
+      <div class="calc-row">
+        <input type="text" class="inline-input" data-save="r1_setup" placeholder="ΔT = 41°C − 22°C">
+        =
+        <input type="number" class="inline-input-small" data-save="r1_answer" placeholder="?">
+        <span class="unit">°C</span>
+        <button class="btn btn-check" type="button" data-check="r1_answer" data-correct="19">Check</button>
+        <span class="check-result" id="check_r1_answer"></span>
+      </div>
+    </li>
+    <li>
+      <p>Calculate the temperature change of the yellow sample. Show your setup and include a unit.</p>
+      <div class="calc-row">
+        <input type="text" class="inline-input" data-save="r2_setup" placeholder="ΔT = 32°C − 22°C">
+        =
+        <input type="number" class="inline-input-small" data-save="r2_answer" placeholder="?">
+        <span class="unit">°C</span>
+        <button class="btn btn-check" type="button" data-check="r2_answer" data-correct="10">Check</button>
+        <span class="check-result" id="check_r2_answer"></span>
+      </div>
+    </li>
+    <li>
+      <p>Which statement best explains the results?</p>
+      <div class="mc-options" id="mcQuestion">
+        <label><input type="radio" name="r3" value="1" data-save="r3_choice"> (1) The black surface created energy during the investigation.</label>
+        <label><input type="radio" name="r3" value="2" data-save="r3_choice"> (2) The black surface absorbed a greater proportion of the incident radiation.</label>
+        <label><input type="radio" name="r3" value="3" data-save="r3_choice"> (3) The yellow surface transmitted all the incoming radiation.</label>
+        <label><input type="radio" name="r3" value="4" data-save="r3_choice"> (4) The yellow surface had particles with no kinetic energy.</label>
+      </div>
+      <button class="btn btn-check" type="button" id="checkMcBtn">Check</button>
+      <span class="check-result" id="check_r3_choice"></span>
+    </li>
+    <li>
+      <p>Identify one design criterion, other than temperature, that NYC should consider when choosing a daylighting color.</p>
+      <textarea data-save="r4_answer" rows="2"></textarea>
+    </li>
+  </ol>
+</section>
+
+<section id="exit" class="card">
+  <h2>Exit Ticket</h2>
+  <p>Complete independently in 2–3 sentences: State the most important chemistry idea you learned
+  and explain how your group's evidence could help NYC make a safer-street design decision.</p>
+  <textarea data-save="exitTicket" rows="4"></textarea>
+
+  <h3>Reflection</h3>
+  <label>One improvement I would make if I repeated this investigation<textarea data-save="reflection" rows="2"></textarea></label>
+
+  <div class="completion-row">
+    <label><input type="checkbox" id="completionCheck" data-save="completed"> I have completed this virtual investigation.</label>
+    <span id="completionTimestamp" class="muted"></span>
+  </div>
+
+  <div class="no-print submit-actions">
+    <button id="printBtn2" class="btn btn-primary" type="button">Print / Save PDF</button>
+    <button id="downloadBtn2" class="btn btn-ghost" type="button">Download Answers (.txt)</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="no-print">
+  <p>Chemistry for Safer Streets — Virtual make-up lab. Progress is saved automatically in this
+  browser only; use Print or Download before switching devices or clearing browser data.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
